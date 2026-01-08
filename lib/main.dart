@@ -1,3 +1,4 @@
+import 'package:carrental/noti_service.dart';
 import 'package:carrental/presentation/pages/car_details_page.dart';
 import 'package:carrental/presentation/pages/car_list_screen.dart';
 import 'package:carrental/presentation/pages/onboarding_page.dart';
@@ -10,6 +11,7 @@ import 'injection_container.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   initInjection();
+  NotiService().initNotification();
   runApp(const MyApp());
 }
 

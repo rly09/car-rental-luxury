@@ -1,3 +1,4 @@
+import 'package:carrental/noti_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -34,14 +35,14 @@ class MapsDetailsPage extends StatelessWidget {
               ),
             ],
           ),
-          Positioned(bottom: 0, left: 0, right: 0, child: carDetailsCard(car: car)),
+          Positioned(bottom: 0, left: 0, right: 0, child: carDetailsCard(context: context, car: car)),
         ],
       ),
     );
   }
 }
 
-Widget carDetailsCard({required Car car}) {
+Widget carDetailsCard({required BuildContext context, required Car car}) {
   return SizedBox(
     height: 350,
     child: Stack(
@@ -129,7 +130,27 @@ Widget carDetailsCard({required Car car}) {
                       ),
                     ),
                     ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () async {
+                        final notiService = NotiService();
+                        
+                        // Request permission first (important for Android 13+)
+                        final hasPermission = await notiService.requestPermissions();
+                        
+                        if (hasPermission) {
+                          // Show notification
+                          await notiService.showNotification(
+                            title: "Car Booking Status",
+                            body: "Yeah! Booking successfully. Have a ride"
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Please enable notifications in settings'),
+                              backgroundColor: Colors.red,
+                            ),
+                          );
+                        }
+                      },
                       style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.black
                       ),
