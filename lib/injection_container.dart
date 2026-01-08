@@ -1,23 +1,19 @@
-import 'package:carrental/data/datasources/firebase_car_data_source.dart';
+import 'package:carrental/data/datasources/local_car_data_source.dart';
 import 'package:carrental/data/repositories/car_repository_impl.dart';
 import 'package:carrental/domain/repositories/car_repository.dart';
 import 'package:carrental/domain/usecases/get_cars.dart';
 import 'package:carrental/presentation/bloc/car_bloc.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get_it/get_it.dart';
 
 GetIt getIt = GetIt.instance;
 
 void initInjection() {
   try {
-    getIt.registerLazySingleton<FirebaseFirestore>(
-      () => FirebaseFirestore.instance,
-    );
-    getIt.registerLazySingleton<FirebaseCarDataSource>(
-      () => FirebaseCarDataSource(firestore: getIt<FirebaseFirestore>()),
+    getIt.registerLazySingleton<LocalCarDataSource>(
+      () => LocalCarDataSource(),
     );
     getIt.registerLazySingleton<CarRepository>(
-          () => CarRepositoryImpl(getIt<FirebaseCarDataSource>()),
+          () => CarRepositoryImpl(getIt<LocalCarDataSource>()),
     );
     getIt.registerLazySingleton<GetCars>(
           () => GetCars(getIt<CarRepository>()),

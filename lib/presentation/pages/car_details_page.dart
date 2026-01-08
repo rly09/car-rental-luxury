@@ -4,7 +4,7 @@ import 'package:carrental/presentation/widgets/car_card.dart';
 import 'package:carrental/presentation/widgets/more_card.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/models/Car.dart';
+import '../../data/models/car.dart';
 
 class CarDetailsPage extends StatefulWidget {
   final Car car;
@@ -45,10 +45,7 @@ class _CarDetailsPageState extends State<CarDetailsPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [Icon(Icons.info_outline), Text("Information")],
-        ),
+        title: Text("Information"),
       ),
       body: Column(
         children: [
@@ -58,6 +55,7 @@ class _CarDetailsPageState extends State<CarDetailsPage>
               fuelCapacity: widget.car.fuelCapacity,
               model: widget.car.model,
               pricePerHour: widget.car.pricePerHour,
+              imagePath: widget.car.imagePath,
             ),
           ),
           SizedBox(height: 20),
@@ -69,13 +67,15 @@ class _CarDetailsPageState extends State<CarDetailsPage>
                   child: Container(
                     padding: EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Color(0xfff3f3f3),
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: Colors.grey.shade200, width: 1),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black12,
-                          spreadRadius: 5,
-                          blurRadius: 10,
+                          color: Colors.black.withOpacity(0.04),
+                          blurRadius: 20,
+                          spreadRadius: 0,
+                          offset: Offset(0, 4),
                         ),
                       ],
                     ),
@@ -88,9 +88,14 @@ class _CarDetailsPageState extends State<CarDetailsPage>
                         SizedBox(height: 10),
                         Text(
                           "Ramesh",
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                          style: Theme.of(context).textTheme.titleMedium,
                         ),
-                        Text("\₹4.253", style: TextStyle(color: Colors.grey)),
+                        Text(
+                          "₹4,253",
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -146,6 +151,7 @@ class _CarDetailsPageState extends State<CarDetailsPage>
                     fuelCapacity: widget.car.fuelCapacity + 100,
                     model: widget.car.model + "-1",
                     pricePerHour: widget.car.pricePerHour + 10,
+                    imagePath: widget.car.imagePath,
                   ),
                 ),
                 SizedBox(height: 5),
@@ -155,6 +161,7 @@ class _CarDetailsPageState extends State<CarDetailsPage>
                     fuelCapacity: widget.car.fuelCapacity + 200,
                     model: widget.car.model + "-2",
                     pricePerHour: widget.car.pricePerHour + 20,
+                    imagePath: widget.car.imagePath,
                   ),
                 ),
                 SizedBox(height: 5),
@@ -164,6 +171,7 @@ class _CarDetailsPageState extends State<CarDetailsPage>
                     fuelCapacity: widget.car.fuelCapacity + 300,
                     model: widget.car.model + "-3",
                     pricePerHour: widget.car.pricePerHour + 30,
+                    imagePath: widget.car.imagePath,
                   ),
                 ),
               ],

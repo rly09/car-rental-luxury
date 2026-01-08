@@ -1,4 +1,4 @@
-import 'package:carrental/data/models/Car.dart';
+import 'package:carrental/data/models/car.dart';
 import 'package:flutter/material.dart';
 
 class MoreCard extends StatelessWidget {
@@ -9,14 +9,14 @@ class MoreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(10),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Color(0xff212020),
-        borderRadius: BorderRadius.circular(18),
+        color: Colors.black,
+        borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black12,
-            blurRadius: 8,
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
             offset: Offset(0, 4)
           )
         ]
@@ -29,33 +29,36 @@ class MoreCard extends StatelessWidget {
             children: [
               Text(
                 car.model,
-                style: TextStyle(
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-              SizedBox(height: 5),
+              SizedBox(height: 8),
               Row(
                 children: [
-                  Icon(Icons.directions_car, color: Colors.white, size: 16),
-                  SizedBox(width: 5),
+                  Icon(Icons.directions_car, color: Colors.white70, size: 16),
+                  SizedBox(width: 6),
                   Text(
-                    "> ${car.distance} km",
-                    style: TextStyle(color: Colors.white, fontSize: 14),
+                    "> ${car.distance.toStringAsFixed(0)} km",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Colors.white70,
+                    ),
                   ),
-                  SizedBox(width: 10,),
-                  Icon(Icons.battery_full, color: Colors.white, size: 16,),
-                  SizedBox(width: 5,),
+                  SizedBox(width: 12),
+                  Icon(Icons.battery_full, color: Colors.white70, size: 16),
+                  SizedBox(width: 6),
                   Text(
-                    car.fuelCapacity.toString(),
-                    style: TextStyle(color: Colors.white, fontSize: 14),
+                    "${car.fuelCapacity.toStringAsFixed(0)}L",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Colors.white70,
+                    ),
                   ),
                 ],
               ),
             ],
           ),
-          Icon(Icons.arrow_forward_ios, color: Colors.white, size: 24),
+          Icon(Icons.arrow_forward_ios, color: Colors.white, size: 20),
         ],
       ),
     );

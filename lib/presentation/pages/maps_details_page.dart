@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../../data/models/Car.dart';
+import '../../data/models/car.dart';
 
 class MapsDetailsPage extends StatelessWidget {
   final Car car;
@@ -64,11 +64,12 @@ Widget carDetailsCard({required Car car}) {
             children: [
               SizedBox(height: 20),
               Text(
-                "${car.model}",
+                car.model,
                 style: TextStyle(
                   fontSize: 24,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: Colors.white,
+                  letterSpacing: -0.5,
                 ),
               ),
               SizedBox(height: 10),
@@ -110,7 +111,10 @@ Widget carDetailsCard({required Car car}) {
               children: [
                 Text(
                   "Features",
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 featureIcons(),
                 SizedBox(height: 20),
@@ -118,10 +122,10 @@ Widget carDetailsCard({required Car car}) {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "\₹${car.pricePerHour}/day",
+                      "₹${car.pricePerHour.toStringAsFixed(0)}/day",
                       style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     ElevatedButton(
@@ -141,9 +145,9 @@ Widget carDetailsCard({required Car car}) {
           ),
         ),
         Positioned(
-          top: 50,
-            right: 20,
-            child: Image.asset('assets/white_car.png'))
+          top: 30,
+            right: 0,
+            child: Image.asset(car.imagePath, height: 120, fit: BoxFit.fitWidth,))
       ],
     ),
   );

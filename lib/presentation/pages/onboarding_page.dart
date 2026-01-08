@@ -7,7 +7,7 @@ class OnboardingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xff2c2b34),
+      backgroundColor: Colors.black,
       body: Column(
         children: [
           Expanded(
@@ -23,27 +23,30 @@ class OnboardingPage extends StatelessWidget {
           ),
           Expanded(
             child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 24),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Premium cars, \nEnjoy the luxury',
-                    style: TextStyle(
+                    'Premium cars,\nEnjoy the luxury',
+                    style: Theme.of(context).textTheme.displayLarge?.copyWith(
                       color: Colors.white,
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
+                      height: 1.2,
                     ),
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 16),
                   Text(
-                    "Premium and prestige car daily rental, \nExperience the thrill at lowest prize",
-                    style: TextStyle(color: Colors.grey, fontSize: 16),
+                    "Premium and prestige car daily rental.\nExperience the thrill at the lowest price.",
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: Colors.grey.shade400,
+                      height: 1.5,
+                    ),
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 32),
                   SizedBox(
-                    width: 320,
-                    height: 54,
+                    width: double.infinity,
+                    height: 56,
                     child: ElevatedButton(
                       onPressed: () {
                         Navigator.of(context).pushAndRemoveUntil(
@@ -54,15 +57,12 @@ class OnboardingPage extends StatelessWidget {
                         );
                       },
                       style: ElevatedButton.styleFrom(
-                        foregroundColor: Colors.black,
                         backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
                       ),
                       child: Text(
-                        "Let\'s go",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        "Let's Go",
+                        style: Theme.of(context).textTheme.labelLarge,
                       ),
                     ),
                   ),

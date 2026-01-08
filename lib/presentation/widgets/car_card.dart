@@ -1,7 +1,7 @@
 import 'package:carrental/presentation/pages/car_details_page.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/models/Car.dart';
+import '../../data/models/car.dart';
 
 class CarCard extends StatelessWidget {
   final Car car;
@@ -19,49 +19,79 @@ class CarCard extends StatelessWidget {
       },
       child: Container(
         margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-        padding: EdgeInsets.all(20),
+        padding: EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: Color(0xfff3f3f3),
+          color: Colors.white,
           borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.grey.shade200, width: 1),
           boxShadow: [
-            BoxShadow(color: Colors.black12, blurRadius: 10, spreadRadius: 5),
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 20,
+              spreadRadius: 0,
+              offset: Offset(0, 4),
+            ),
           ],
         ),
         child: Column(
           children: [
-            Image.asset("assets/ferrari.png", height: 120),
+            Image.asset(car.imagePath, height: 120),
+            SizedBox(height: 16),
             Text(
               car.model,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
-            SizedBox(height: 10),
+            SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   children: [
-                    Row(
-                      children: [
-                        Image.asset("assets/gps.png"),
-                        Text(" ${car.distance.toStringAsFixed(0)}km"),
-                      ],
+                    _buildInfoChip(
+                      context,
+                      "assets/gps.png",
+                      "${car.distance.toStringAsFixed(0)} km",
                     ),
-                    Row(
-                      children: [
-                        Image.asset("assets/pump.png"),
-                        Text(" ${car.fuelCapacity.toStringAsFixed(0)}km"),
-                      ],
+                    SizedBox(width: 12),
+                    _buildInfoChip(
+                      context,
+                      "assets/pump.png",
+                      "${car.fuelCapacity.toStringAsFixed(0)}L",
                     ),
                   ],
                 ),
                 Text(
-                  "\₹${car.pricePerHour.toStringAsFixed(2)}/h",
-                  style: TextStyle(fontSize: 16),
+                  "₹${car.pricePerHour.toStringAsFixed(0)}/h",
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildInfoChip(BuildContext context, String iconPath, String label) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        children: [
+          Image.asset(iconPath, width: 16, height: 16),
+          SizedBox(width: 6),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
       ),
     );
   }
